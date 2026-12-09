@@ -14,6 +14,11 @@
 <meta property="og:image" content="https://www.eternalcity.jewelry/img/stones/italian-jewelry-lemurian.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="/vendor/react.production.min.js" as="script" crossorigin="anonymous" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z">
+<link rel="preload" href="/vendor/react-dom.production.min.js" as="script" crossorigin="anonymous" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1">
+<link rel="preload" href="/img/stones/italian-jewelry-lemurian.webp" as="image" fetchpriority="high">
+<link rel="preload" href="/chrome.js" as="script">
+<link rel="preload" href="/i18n.js" as="script">
 <script src="./support.js"></script>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="preload" href="/fonts/jost-normal-latin-5.woff2" as="font" type="font/woff2" crossorigin>
@@ -166,7 +171,7 @@ html,body{overflow-x:hidden;}
       <span class="ech-ph ech-kb has-img" aria-hidden="true">
         <span class="ech-phtag">photo</span>
         <span class="ech-phname">slide-1-soul</span>
-        <img src="img/stones/italian-jewelry-lemurian.webp" alt="">
+        <img src="img/stones/italian-jewelry-lemurian.webp" alt="" fetchpriority="high">
       </span>
       <div class="ech-heroinner">
         <h1 class="ech-h1" style="margin:0;"><span class="ech-eyebrow" style="display:block;margin:0 0 26px;line-height:1.5;">Handmade natural gemstone bracelets from Rome · Since 2008</span>Stones with a <em>Soul</em></h1>
@@ -181,7 +186,7 @@ html,body{overflow-x:hidden;}
       <span class="ech-ph ech-kb has-img" aria-hidden="true">
         <span class="ech-phtag">photo</span>
         <span class="ech-phname">slide-mother-of-pearl</span>
-        <img src="img/mother-of-pearl-04mm-cube-hematite-bracelet/italian-jewelry-mother-of-pearl-04mm-cube-hematite-bracelet-slide_IMG_3202.webp" alt="">
+        <img src="img/mother-of-pearl-04mm-cube-hematite-bracelet/italian-jewelry-mother-of-pearl-04mm-cube-hematite-bracelet-slide_IMG_3202.webp" alt="" fetchpriority="low" decoding="async">
       </span>
       <div class="ech-heroinner">
         <p class="ech-eyebrow">New · Mother of Pearl &amp; Hematite</p>
@@ -197,7 +202,7 @@ html,body{overflow-x:hidden;}
       <span class="ech-ph ech-kb has-img" aria-hidden="true">
         <span class="ech-phtag">photo</span>
         <span class="ech-phname">slide-2-dark</span>
-        <img src="img/stones/italian-jewelry-black-onyx.webp" alt="">
+        <img src="img/stones/italian-jewelry-black-onyx.webp" alt="" fetchpriority="low" decoding="async">
       </span>
       <div class="ech-heroinner">
         <p class="ech-eyebrow">The Dark Stones</p>
@@ -212,7 +217,7 @@ html,body{overflow-x:hidden;}
       <span class="ech-ph ech-kb has-img" aria-hidden="true">
         <span class="ech-phtag">photo</span>
         <span class="ech-phname">slide-3-blue</span>
-        <img src="img/stones/italian-jewelry-lapis-lazuli.webp" alt="">
+        <img src="img/stones/italian-jewelry-lapis-lazuli.webp" alt="" fetchpriority="low" decoding="async">
       </span>
       <div class="ech-heroinner">
         <p class="ech-eyebrow">Shades of Blue</p>
@@ -227,7 +232,7 @@ html,body{overflow-x:hidden;}
       <span class="ech-ph ech-kb has-img" aria-hidden="true">
         <span class="ech-phtag">photo</span>
         <span class="ech-phname">slide-4-rare</span>
-        <img src="img/stones/italian-jewelry-gibeon-meteorite.webp" alt="">
+        <img src="img/stones/italian-jewelry-gibeon-meteorite.webp" alt="" fetchpriority="low" decoding="async">
       </span>
       <div class="ech-heroinner">
         <p class="ech-eyebrow">The Rare &amp; Precious</p>
@@ -301,7 +306,7 @@ html,body{overflow-x:hidden;}
         <span class="ech-ph has-img">
           <span class="ech-phtag">photo</span>
           <span class="ech-phname">collection-dark</span>
-          <img src="img/stones/italian-jewelry-obsidian-black.webp" alt="Dark Stones">
+          <img src="img/stones/italian-jewelry-obsidian-black.webp" alt="Dark Stones" loading="lazy" decoding="async">
         </span>
         <span class="ech-colcap">
           <span>Onyx · Obsidian · Lava</span>
@@ -313,7 +318,7 @@ html,body{overflow-x:hidden;}
         <span class="ech-ph has-img">
           <span class="ech-phtag">photo</span>
           <span class="ech-phname">collection-blue</span>
-          <img src="img/stones/italian-jewelry-sodalite.webp" alt="Blue Stones">
+          <img src="img/stones/italian-jewelry-sodalite.webp" alt="Blue Stones" loading="lazy" decoding="async">
         </span>
         <span class="ech-colcap">
           <span>Lapis · Sodalite · Topaz</span>
@@ -325,7 +330,7 @@ html,body{overflow-x:hidden;}
         <span class="ech-ph has-img">
           <span class="ech-phtag">photo</span>
           <span class="ech-phname">collection-rare</span>
-          <img src="img/stones/italian-jewelry-diamonds.webp" alt="Rare Stones">
+          <img src="img/stones/italian-jewelry-diamonds.webp" alt="Rare Stones" loading="lazy" decoding="async">
         </span>
         <span class="ech-colcap">
           <span>Meteorite · Diamonds · Larimar</span>
@@ -365,26 +370,26 @@ html,body{overflow-x:hidden;}
       <a class="ech-card" href="/stones/black-onyx-jewelry">
         <span class="ech-pwrap">
           <span class="ech-tag">Bestseller</span>
-          <span class="ech-ph has-img"><span class="ech-phtag">photo</span><span class="ech-phname">black-onyx</span><img src="img/stones/italian-jewelry-black-onyx.webp" alt="Black Onyx"></span>
+          <span class="ech-ph has-img"><span class="ech-phtag">photo</span><span class="ech-phname">black-onyx</span><img src="img/stones/italian-jewelry-black-onyx.webp" alt="Black Onyx" loading="lazy" decoding="async"></span>
         </span>
         <span class="ech-meta"><span class="ech-name">Black Onyx</span><span class="ech-price">Grounded protection</span></span>
       </a>
       <a class="ech-card" href="/stones/lapis-lazuli-jewelry">
         <span class="ech-pwrap">
-          <span class="ech-ph has-img"><span class="ech-phtag">photo</span><span class="ech-phname">lapis-lazuli</span><img src="img/stones/italian-jewelry-lapis-lazuli.webp" alt="Lapis Lazuli"></span>
+          <span class="ech-ph has-img"><span class="ech-phtag">photo</span><span class="ech-phname">lapis-lazuli</span><img src="img/stones/italian-jewelry-lapis-lazuli.webp" alt="Lapis Lazuli" loading="lazy" decoding="async"></span>
         </span>
         <span class="ech-meta"><span class="ech-name">Lapis Lazuli</span><span class="ech-price">Truth &amp; wisdom</span></span>
       </a>
       <a class="ech-card" href="/stones/tigers-eye-jewelry">
         <span class="ech-pwrap">
           <span class="ech-tag">New</span>
-          <span class="ech-ph has-img"><span class="ech-phtag">photo</span><span class="ech-phname">tigers-eye</span><img src="img/stones/italian-jewelry-tigers-eye.webp" alt="Tiger's Eye"></span>
+          <span class="ech-ph has-img"><span class="ech-phtag">photo</span><span class="ech-phname">tigers-eye</span><img src="img/stones/italian-jewelry-tigers-eye.webp" alt="Tiger's Eye" loading="lazy" decoding="async"></span>
         </span>
         <span class="ech-meta"><span class="ech-name">Tiger's Eye</span><span class="ech-price">Confidence &amp; will</span></span>
       </a>
       <a class="ech-card" href="/stones/turquoise-jewelry">
         <span class="ech-pwrap">
-          <span class="ech-ph has-img"><span class="ech-phtag">photo</span><span class="ech-phname">turquoise</span><img src="img/stones/italian-jewelry-turquoise.webp" alt="Turquoise"></span>
+          <span class="ech-ph has-img"><span class="ech-phtag">photo</span><span class="ech-phname">turquoise</span><img src="img/stones/italian-jewelry-turquoise.webp" alt="Turquoise" loading="lazy" decoding="async"></span>
         </span>
         <span class="ech-meta"><span class="ech-name">Turquoise</span><span class="ech-price">Ancient wisdom</span></span>
       </a>
