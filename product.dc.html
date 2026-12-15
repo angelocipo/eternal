@@ -616,8 +616,10 @@ class Component extends DCLogic {
     const WRIST = ['XSmall 15 cm - 6 inch', 'Small 16 cm - 6.4 inch', 'Medium 17 cm - 6.8 inch', 'Medium+ 18 cm - 7.2 inch', 'Large 19 cm - 7.6 inch', 'XLarge 20 cm - 8 inch', 'XXLarge 21 cm - 8.4 inch'];
     const CLOSINGS = [
       { label: 'Elastic', img: 'img/options/italian-jewelry-closing-elastic.webp' },
-      { label: 'Clasp', img: 'img/options/italian-jewelry-closing-clasp.webp' },
-      { label: 'Hook Clasp', img: 'img/options/italian-jewelry-closing-hook-clasp.webp' },
+      { label: 'Clasp in 925 Silver', img: 'img/options/italian-jewelry-silver-clasp.webp' },
+      { label: 'Hook Clasp in 925 Silver', img: 'img/options/italian-jewelry-silver-hook-clasp.webp' },
+      { label: 'Clasp in Stainless Steel', img: 'img/options/italian-jewelry-closing-clasp.webp' },
+      { label: 'Hook Clasp in Stainless Steel', img: 'img/options/italian-jewelry-closing-hook-clasp.webp' },
     ];
     const wristField = isBracelet && !p.lengths;
     const lengthOptions = p.lengths || [];
@@ -625,10 +627,9 @@ class Component extends DCLogic {
     const sizeHeading = isBracelet && !p.lengths ? 'Bracelet Size:' : 'Necklace Size:';
     const claspHeading = isBracelet && !p.clasps ? 'Closing' : 'Clasp';
     const selClasp = s.clasp || (claspOptions[0] && claspOptions[0].label) || '';
-    const METALS = ['Stainless Steel', 'Silver'];
-    const hasMetal = /^(Clasp|Hook Clasp)$/.test(selClasp);
-    const selMetal = hasMetal ? (s.metal || METALS[0]) : '';
-    const claspText = selMetal ? selClasp + ' (' + selMetal + ')' : selClasp;
+    // The metal is now part of each closing option (925 Silver / Stainless Steel), so no separate metal picker.
+    const hasMetal = false;
+    const claspText = selClasp;
     const limited = (p.tags || []).some(t => /Imperium Collection/i.test(t));
     const badge = limited ? 'Limited' : (onSale ? 'Sale' : '');
     const chip = (on) => ({ borderColor: on ? '#cfd3da' : '#18233e', textColor: on ? '#cfd3da' : '#b7bdc8' });
@@ -671,7 +672,7 @@ class Component extends DCLogic {
       hasWristField: wristField,
       wrist: s.wrist || '',
       setWrist: e => this.setState({ wrist: e.target.value }),
-      claspCols: 'repeat(' + Math.max(claspOptions.length, 1) + ', minmax(0, 1fr))',
+      claspCols: 'repeat(' + Math.min(Math.max(claspOptions.length, 1), 3) + ', minmax(0, 1fr))',
       hasLengths: lengthOptions.length > 0,
       lengths: lengthOptions.map(label => Object.assign({ label, onClick: () => this.setState({ length: label }) }, chip(label === (s.length || lengthOptions[0])))),
       hasClasps: claspOptions.length > 0,
@@ -714,7 +715,7 @@ class Component extends DCLogic {
       regularLabel: this.fmt(p.regular),
       discountLabel: '−' + discount + '%',
       hasMetal,
-      metals: METALS.map(label => Object.assign({ label, onClick: () => this.setState({ metal: label }) }, chip(label === selMetal))),
+      metals: [],
       optionsLine: [wristField ? s.wrist : (s.length || lengthOptions[0]), claspText].filter(Boolean).map(x => ' · ' + x).join(''),
       qty: s.qty,
       lineTotalLabel: this.fmt(p.price * s.qty),
