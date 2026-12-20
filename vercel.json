@@ -11,6 +11,10 @@
       "destination": "/index.dc.html"
     },
     {
+      "source": "/indexold.html",
+      "destination": "/indexold.dc.html"
+    },
+    {
       "source": "/compendium.html",
       "destination": "/Compendium.dc.html"
     },
@@ -2252,6 +2256,16 @@
     {
       "source": "/raw-blue-diamonds",
       "destination": "/journal/raw-blue-diamonds",
+      "permanent": true
+    },
+    {
+      "source": "/index2.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index2",
+      "destination": "/",
       "permanent": true
     }
   ],
