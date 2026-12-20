@@ -7,7 +7,7 @@ const Stripe = require('stripe');
 // Jewellery catalogue: the same file the product pages read, so the charged price always
 // matches the displayed one. Static require so Vercel bundles it with the function.
 const JEWELRY = require('../data/products.json');
-const JEWELRY_FREE_SHIPPING_FROM = 50;
+const JEWELRY_FREE_SHIPPING_FROM = 200;
 const JEWELRY_SHIPPING_FEE = 8;
 // For now we ship only to the EU, Switzerland, Norway and the UK (same list as SHIP_EU in api/seo-page.js).
 const EU_COUNTRIES = ['IT','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','LV','LT','LU','MT','NL',

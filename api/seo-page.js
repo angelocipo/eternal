@@ -147,7 +147,7 @@ function stoneProducts(stone) {
       .some((h) => h && (keys.some((k) => h.includes(k)) || (key.includes(h) && !otherKeys.has(h)))));
 }
 // Terms from selling-conditions.html: shipping from Italy to the EU, Switzerland, Norway and the UK, free from
-// € 50, otherwise € 8 flat; 30-day returns by mail, return shipping paid by the buyer.
+// € 200, otherwise € 8 flat; 30-day returns by mail, return shipping paid by the buyer.
 // Delivery times (Angelo): 3–5 working days to prepare, then 2–5 days in transit.
 // Same list as EU_COUNTRIES in api/create-checkout-session.js and checkout.dc.html.
 const SHIP_EU = ['IT','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','LV','LT','LU','MT','NL',
@@ -155,7 +155,7 @@ const SHIP_EU = ['IT','AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR
 const SHIP_TO = SHIP_EU;
 const days = (min, max) => ({ '@type': 'QuantitativeValue', minValue: min, maxValue: max, unitCode: 'DAY' });
 function shipping(price) {
-  const rate = { '@type': 'MonetaryAmount', value: Number(price) >= 50 ? '0' : '8', currency: 'EUR' };
+  const rate = { '@type': 'MonetaryAmount', value: Number(price) >= 200 ? '0' : '8', currency: 'EUR' };
   const zone = (countries, tMin, tMax) => ({ '@type': 'OfferShippingDetails', shippingRate: rate,
     shippingDestination: countries.map((c) => ({ '@type': 'DefinedRegion', addressCountry: c })),
     shippingOrigin: { '@type': 'DefinedRegion', addressCountry: 'IT' },
