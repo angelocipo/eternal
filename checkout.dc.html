@@ -57,7 +57,7 @@ html,body{overflow-x:hidden;}
 
   <div data-ecj-nav=""></div>
 
-  <div style="background:#cfd3da;color:#0e1524;text-align:center;padding:9px 16px;font-weight:500;font-size:12.5px;letter-spacing:.06em;">Free shipping in Europe on orders over &euro; 50.</div>
+  <div style="background:#cfd3da;color:#0e1524;text-align:center;padding:9px 16px;font-weight:500;font-size:12.5px;letter-spacing:.06em;">Free shipping in Europe on orders over &euro; 200.</div>
 
   <main class="co-wrap" style="padding-top:44px;padding-bottom:80px;">
     <a href="index.html" style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#a3abba;margin-bottom:20px;">
@@ -159,9 +159,9 @@ html,body{overflow-x:hidden;}
             <label><input type="radio" name="shipZone" value="standard" checked="{{ isZoneStandard }}" disabled="{{ freeByThreshold }}" onChange="{{ setShipZone }}">Standard &mdash; &euro; 8</label>
           </div>
           <sc-if value="{{ freeByThreshold }}" hint-placeholder-val="{{ false }}">
-            <p style="margin:10px 0 0;font-size:13px;font-weight:500;color:#cfd3da;">Free shipping applied &mdash; order over &euro; 50.</p>
+            <p style="margin:10px 0 0;font-size:13px;font-weight:500;color:#cfd3da;">Free shipping applied &mdash; order over &euro; 200.</p>
           </sc-if>
-          <p style="margin:10px 0 0;font-size:13px;color:#757f93;">Shipped from Italy to the EU, Switzerland, Norway and the UK. Free shipping on orders over &euro; 50.</p>
+          <p style="margin:10px 0 0;font-size:13px;color:#757f93;">Shipped from Italy to the EU, Switzerland, Norway and the UK. Free shipping on orders over &euro; 200.</p>
         </div>
 
         <sc-if value="{{ shipDifferent }}" hint-placeholder-val="{{ false }}">
@@ -240,14 +240,14 @@ class Component extends DCLogic {
     }
     const priceNum = parseFloat(price) || 0;
     const noShip = params.get('noship') === '1';
-    const autoFree = noShip || priceNum >= 50;
+    const autoFree = noShip || priceNum >= 200;
     if (id) this.setState({ productId: id, productName: name || '', productPrice: price || '', noShip, orderBody, shipZone: autoFree ? 'gratuita' : this.state.shipZone });
     if (window.ecjSetCartCount) window.ecjSetCartCount(0);
   }
 
   computeShippingFee() {
     const price = parseFloat(this.state.productPrice) || 0;
-    if (this.state.noShip || price >= 50) return 0;
+    if (this.state.noShip || price >= 200) return 0;
     return 8;
   }
 
@@ -332,7 +332,7 @@ class Component extends DCLogic {
       orderTotal: orderTotal.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: true }).replace(/,00$/, ''),
       shippingLabel: shippingFee === 0 ? 'free' : ('\u20ac ' + shippingFee),
       isZoneGratuita: s.shipZone === 'gratuita' || shippingFee === 0,
-      freeByThreshold: (parseFloat(s.productPrice) || 0) >= 50,
+      freeByThreshold: (parseFloat(s.productPrice) || 0) >= 200,
       notFreeByThreshold: (parseFloat(s.productPrice) || 0) < 50,
       isZoneStandard: s.shipZone !== 'gratuita',
       isZoneRomaCentro: s.shipZone === 'roma_centro',
