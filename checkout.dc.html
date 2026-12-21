@@ -333,7 +333,7 @@ class Component extends DCLogic {
       shippingLabel: shippingFee === 0 ? 'free' : ('\u20ac ' + shippingFee),
       isZoneGratuita: s.shipZone === 'gratuita' || shippingFee === 0,
       freeByThreshold: (parseFloat(s.productPrice) || 0) >= 200,
-      notFreeByThreshold: (parseFloat(s.productPrice) || 0) < 50,
+      notFreeByThreshold: (parseFloat(s.productPrice) || 0) < 200,
       isZoneStandard: s.shipZone !== 'gratuita',
       isZoneRomaCentro: s.shipZone === 'roma_centro',
       isZoneRomaResto: s.shipZone === 'roma_resto',
