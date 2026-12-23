@@ -46,6 +46,20 @@ a{color:inherit;}
 .ab-fig img{display:block;width:100%;height:100%;object-fit:cover;}
 .ab-split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:64px 0;border-top:1px solid rgba(185,190,200,.14);}
 .ab-h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:34px;line-height:1.15;color:#e0e2e7;margin:0 0 18px;}
+.ab-jump{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;}
+.ech .ab-jump a{color:#a3abba;border-bottom:1px solid rgba(185,190,200,.35);padding-bottom:4px;}
+.ech .ab-jump a:hover{color:#eef0f4;}
+.ab-sec{scroll-margin-top:90px;margin:24px 0 0;}
+.ab-mv{scroll-margin-top:90px;padding:64px 0;border-top:1px solid rgba(185,190,200,.14);}
+.ab-eye{margin:0;font-weight:500;letter-spacing:.42em;font-size:12px;text-transform:uppercase;color:#cfd3da;}
+.ab-mission{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(24px,3vw,34px);line-height:1.35;color:#e6e9ee;max-width:34ch;margin:18px 0 0;text-wrap:balance;}
+.ab-values{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:26px;}
+.ab-values div{padding:24px 22px;border-top:1px solid rgba(185,190,200,.25);background:#111a2c;border-radius:0 0 4px 4px;}
+.ab-values h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:23px;color:#f1f3f6;margin:0;}
+.ab-values p{font-weight:300;font-size:15px;line-height:1.7;color:#bdc2cc;margin:10px 0 0;text-wrap:pretty;}
+.ab-body p{text-wrap:pretty;}
+@media(max-width:1000px){.ab-values{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.ab-values{grid-template-columns:1fr;}.ab-mv{padding:44px 0;}}
 @media(max-width:860px){.ab-split{grid-template-columns:1fr;gap:32px;padding:44px 0;}.ab-fig{justify-self:start !important;}}
 
 @media(max-width:560px){.ab-wrap{padding-left:18px;padding-right:18px;}.ab-h2{font-size:27px;}}
@@ -59,18 +73,20 @@ html,body{overflow-x:hidden;}
 
   <header class="ab-wrap" style="padding-top:76px;padding-bottom:34px;">
     <p style="font-weight:500;letter-spacing:.42em;font-size:12px;text-transform:uppercase;color:#cfd3da;margin:0;">Rome, Italy</p>
-    <h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(36px,5.2vw,68px);line-height:1.04;color:#f1f3f6;margin:20px 0 0;max-width:24ch;">Eternal City: Who We Are, Our <em style="font-style:italic;color:#d9dce2;">Story</em>, Mission, and Values.</h1>
+    <h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(36px,5.2vw,68px);line-height:1.04;color:#f1f3f6;margin:20px 0 0;max-width:20ch;text-wrap:balance;">Who we are: our <em style="font-style:italic;color:#d06f2b;">story</em>, mission and values</h1>
+    <nav class="ab-jump" aria-label="On this page"><a href="#story">Our story</a><a href="#mission">Our mission</a><a href="#values">Our values</a></nav>
   </header>
 
   <div class="ab-wrap">
 
-    <div class="ab-split" style="border-top:none;">
+    <h2 class="ab-h2 ab-sec" id="story">Our story</h2>
+    <div class="ab-split" style="border-top:none;padding-top:24px;">
       <div class="ab-fig" style="aspect-ratio:3/4;max-width:184px;justify-self:start;">
         <img src="img/italian-jewelry-about-angelo-1.webp" alt="Angelo, founder of Eternal City Jewelry" loading="lazy">
       </div>
       <div class="ab-body">
         <p style="margin:0 0 20px;">Introducing Angelo, the creator of Eternal City Jewelry, a Dutch jewelry artist based in the heart of Rome, Italy. Angelo is renowned for creating bespoke, handcrafted pieces of jewelry that are both stunningly beautiful and completely unique.</p>
-        <p style="margin:0 0 20px;">With years of experience and a passion for creating one-of-a-kind designs, Angelo has honed their craft to perfection. Each piece is carefully crafted using only the finest materials, including precious metals, gems, and stones, to ensure exceptional quality and durability. From Raw Stones to your door in 1 week!</p>
+        <p style="margin:0 0 20px;">With years of experience and a passion for creating one-of-a-kind designs, Angelo has honed his craft to perfection. Each piece is carefully crafted using only the finest materials, including precious metals, gems, and stones, to ensure exceptional quality and durability. From raw stone to your door: every piece is prepared in 3&ndash;5 working days, then reaches you in 2&ndash;5 days across Europe.</p>
         <p style="margin:0;">Whether you&rsquo;re looking for a classic piece of jewelry with a modern twist or a bold, statement piece that will turn heads, Angelo has something for everyone. His collection is as diverse as it is beautiful.</p>
       </div>
     </div>
@@ -91,10 +107,25 @@ html,body{overflow-x:hidden;}
       </div>
       <div class="ab-body">
         <h2 class="ab-h2">Passion for Gemstones.</h2>
-        <p style="margin:0 0 20px;">His passion for gemstones is the cultural and geographic history behind natural stones and gemstones in particular. He believes that every type of stone has it&rsquo;s own character, history and cultural belief.</p>
-        <p style="margin:0;">As you can see on the <a href="compendium.html">Gemstone Bracelet Meaning &amp; Bracelet Benefits page</a>, all Gemstones come from all over the world. They get elaborated, polished and combined in the eternal city of Rome. <strong>Made In Italy 100%.</strong> He&rsquo;s looking for those unique stones that can be worn in every special occasion. His passion is to provide others luxury wrist-wear what can be worn in any occasion. If you have any questions or comments, <a href="contact.html">please contact.</a></p>
+        <p style="margin:0 0 20px;">His passion for gemstones is the cultural and geographic history behind natural stones and gemstones in particular. He believes that every type of stone has its own character, history and cultural belief.</p>
+        <p style="margin:0;">As you can see on the <a href="compendium.html">Gemstone Bracelet Meaning &amp; Bracelet Benefits page</a>, all Gemstones come from all over the world. They get elaborated, polished and combined in the eternal city of Rome. <strong>Made In Italy 100%.</strong> He&rsquo;s looking for those unique stones that can be worn in every special occasion. His passion is to give others luxury wrist-wear that can be worn on any occasion. If you have any questions or comments, <a href="contact.html">please contact.</a></p>
       </div>
     </div>
+
+    <section class="ab-mv" id="mission">
+      <p class="ab-eye">Our mission</p>
+      <p class="ab-mission">To let you carry Rome with you: natural stone, strung by hand in our atelier, made to be worn every day and kept for years.</p>
+    </section>
+
+    <section class="ab-mv" id="values">
+      <p class="ab-eye">Our values</p>
+      <div class="ab-values">
+        <div><h3>Handmade in Rome</h3><p>Every bracelet is strung by hand in our atelier in Rome, as we have done since 2008. Made in Italy, <span style="white-space:nowrap">100%.</span></p></div>
+        <div><h3>Honest about every stone</h3><p>Natural stones, described as they are. When a stone is stabilized or its colour is enhanced, we <span style="white-space:nowrap">tell you so.</span></p></div>
+        <div><h3>Made to be worn</h3><p>Checked before it leaves Rome and finished with our scratch free stainless steel logo bead, so it stays beautiful for years.</p></div>
+        <div><h3>No risk for you</h3><p>Insured delivery across the EU, Switzerland, Norway and the UK, and 30 days to return a piece unworn, in its box.</p></div>
+      </div>
+    </section>
 
     <div class="ab-split">
       <div class="ab-body">
