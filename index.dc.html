@@ -188,6 +188,33 @@ html,body{overflow-x:hidden;}
 .ech-promise div{padding:28px 24px;border-top:1px solid rgba(185,190,200,.25);}
 .ech-promise h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:24px;color:#f1f3f6;margin:0;}
 .ech-promise p{font-weight:300;font-size:15px;line-height:1.75;color:#bcc2cd;margin:10px 0 0;}
+/* Picture the moment + 24K Gold, side by side */
+.ech-moment{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;}
+.ech-momenttxt{display:flex;flex-direction:column;justify-content:center;border:1px solid rgba(185,190,200,.16);border-radius:6px;background:#111a2c;padding:40px 40px 42px;}
+.ech-momenttxt h2{font-size:clamp(30px,3.2vw,42px);margin-top:14px;}
+.ech-momenttxt p{max-width:none;margin-top:16px;font-size:16px;line-height:1.75;}
+.ech-momenttxt p.ech-quoteline{font-size:22px;margin-top:18px;padding-left:16px;border-left:2px solid var(--orange);}
+.ech-momenttxt .ech-btn{align-self:flex-start;margin-top:26px;}
+.ech-momenttxt h2,.ech-momenttxt p.ech-quoteline{text-wrap:balance;}
+.ech-momenttxt p{text-wrap:pretty;}
+.ech-nowrap{white-space:nowrap;}
+.ech-momenttxt h2 em{display:block;}
+.ech-gold{border:1px solid rgba(212,175,85,.45);border-radius:6px;background:#131c30;padding:26px 24px 28px;}
+.ech-goldeye{margin:0;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#d4af55;}
+.ech-goldh{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:30px;line-height:1.1;color:#f1f3f6;margin:10px 0 0;}
+.ech-goldh em{font-style:italic;color:#d4af55;}
+.ech-goldp{font-weight:300;font-size:15px;line-height:1.7;color:#bcc2cd;margin:10px 0 0;}
+.ech-goldgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;}
+.ech a.ech-goldit{display:block;border:1px solid rgba(185,190,200,.16);border-radius:6px;overflow:hidden;background:#0e1524;transition:transform .3s ease,border-color .3s ease;}
+.ech a.ech-goldit:hover{transform:translateY(-3px);border-color:rgba(212,175,85,.8);}
+.ech-goldimg{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#000;}
+.ech-goldimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.ech a.ech-goldit:hover .ech-goldimg img{transform:scale(1.05);}
+.ech-goldimg .ech-tag{z-index:2;}
+.ech-goldname{display:block;text-align:center;padding:9px 8px 10px;font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;line-height:1.2;color:#e6e9ee;}
+.ech a.ech-goldcta{display:inline-block;margin-top:18px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#e1e5eb;border-bottom:1px solid rgba(212,175,85,.7);padding-bottom:4px;}
+.ech a.ech-goldcta:hover{color:#d4af55;}
+@media(max-width:900px){.ech-moment{grid-template-columns:1fr;gap:20px;}.ech-momenttxt{padding:30px 24px 32px;}}
 @media(max-width:900px){.ech-idgrid,.ech-promise{grid-template-columns:1fr;}.ech-split{grid-template-columns:1fr;gap:32px;}.ech-split.rev .ech-splitimg{order:0;}.ech-stats{grid-template-columns:1fr 1fr;}}
 </style>
 <script defer src="consent.js"></script>
@@ -309,13 +336,27 @@ html,body{overflow-x:hidden;}
   </section>
 
   <section class="ech-sec" style="padding-top:24px;">
-    <div class="ech-splittxt" style="max-width:720px;margin:0 auto;text-align:center;">
-      <p class="ech-eyebrow" style="margin-left:auto;margin-right:auto;">Picture the moment</p>
-      <h2>It is not a bracelet. <em>It is the story you tell.</em></h2>
-      <p style="margin-left:auto;margin-right:auto;">A dinner with friends. Candlelight. Someone across the table looks at your wrist and asks where it is from.</p>
-      <p class="ech-quoteline" style="margin-left:auto;margin-right:auto;">“Rome. Made by hand, one stone at a time.”</p>
-      <p style="margin-left:auto;margin-right:auto;">That is the moment you are choosing. A piece with a place, a maker and a stone behind it, and you are the one who found it.</p>
-      <a class="ech-btn" href="collection.html">Find your piece</a>
+    <div class="ech-moment">
+      <div class="ech-splittxt ech-momenttxt">
+        <p class="ech-eyebrow">Picture the moment</p>
+        <h2>It is not a bracelet. <em>It is the story you tell.</em></h2>
+        <p>A dinner with friends. Candlelight. Someone across the table looks at your wrist and asks where it is from.</p>
+        <p class="ech-quoteline">“Rome. Made by hand,<br>one stone at a time.”</p>
+        <p>That moment is what you are really choosing: a stone with a story, a maker in Rome, and the eye <span class="ech-nowrap">to find it first.</span></p>
+        <a class="ech-btn" href="collection.html">Find your piece</a>
+      </div>
+      <div class="ech-gold">
+        <p class="ech-goldeye">24K Gold</p>
+        <h3 class="ech-goldh">Touched with <em>24K gold</em></h3>
+        <p class="ech-goldp">Murano glass with 24K gold foil sealed inside, and natural stone with 24K gold plated details. Strung by hand in Rome.</p>
+        <div class="ech-goldgrid">
+          <a class="ech-goldit" href="/bracelets/teal-blue-tigers-eye-08mm-bracelet"><span class="ech-goldimg"><span class="ech-tag">New</span><img src="img/teal-blue-tigers-eye-08mm-bracelet/italian-jewelry-teal-blue-tigers-eye-08mm-bracelet-1.webp" alt="Teal Blue Tiger&#39;s Eye bracelet with 24K gold plated spacers" loading="lazy" decoding="async"></span><span class="ech-goldname">Teal Tiger&#39;s Eye</span></a>
+          <a class="ech-goldit" href="/bracelets/blue-lace-murano-gold-foil-venetian-glass-10mm-bracelet-luxury-murano-glass-bracelet-rome"><span class="ech-goldimg"><img src="img/blue-lace-murano-gold-foil-venetian-glass-10mm-bracelet-luxury-murano-glass-bracelet-rome/italian-jewelry-blue-lace-murano-gold-foil-venetian-glass-10mm-bracelet-luxury-murano-glass-bracelet-rome-IMG_3645-ac-kl-copia-1.webp" alt="Blue Lace and Murano gold foil glass bracelet" loading="lazy" decoding="async"></span><span class="ech-goldname">Blue Lace &amp; Murano</span></a>
+          <a class="ech-goldit" href="/bracelets/lavastone-obsidian-murano-gold-foil-venetian-glass-10mm-bracelet-luxury-murano-glass-bracelet-rome"><span class="ech-goldimg"><img src="img/lavastone-obsidian-murano-gold-foil-venetian-glass-10mm-bracelet-luxury-murano-glass-bracelet-rome/italian-jewelry-lavastone-obsidian-murano-gold-foil-venetian-glass-10mm-bracelet-luxury-murano-glass-bracelet-rome-IMG_3375-ac-kl600-copia.webp" alt="Lavastone, obsidian and Murano gold foil glass bracelet" loading="lazy" decoding="async"></span><span class="ech-goldname">Lava &amp; Murano</span></a>
+          <a class="ech-goldit" href="/bracelets/lavastone-obsidian-murano-gold-venetian-glass-necklace"><span class="ech-goldimg"><img src="img/lavastone-obsidian-murano-gold-venetian-glass-necklace/italian-jewelry-lavastone-obsidian-murano-gold-venetian-glass-necklace-IMG_3393-ac-kl-copia.webp" alt="Lavastone, obsidian and Murano gold glass necklace" loading="lazy" decoding="async"></span><span class="ech-goldname">Murano Necklace</span></a>
+        </div>
+        <a class="ech-goldcta" href="/stones/murano-venetian-glass-jewelry">See all Murano gold</a>
+      </div>
     </div>
   </section>
 
