@@ -234,6 +234,15 @@ class Component extends DCLogic {
       .then((res) => (res.ok ? res.json() : null))
       .then((d) => {
         if (!d || !(d.total > 0)) return;
+        /* Meta pixel: Purchase, with what Stripe actually charged; once per order, even if the page is reloaded.
+           Sent only if the visitor accepted cookies (consent.js). */
+        try {
+          const k = 'ecj_px_purchase_' + sessionId;
+          if (!localStorage.getItem(k)) {
+            localStorage.setItem(k, '1');
+            (window.ecjTrack ? window.ecjTrack : function (n, p, i) { (window.__ecjQ = window.__ecjQ || []).push([n, p, i]); })('Purchase', { value: d.total, currency: 'EUR', content_type: 'product', num_items: (d.items || []).filter((it) => it.name !== 'Shipping').length || 1 }, sessionId);
+          }
+        } catch (_) {}
         const prev = this.state.recap || {};
         const product = (d.items || []).filter((it) => it.name !== 'Shipping');
         this.setState({

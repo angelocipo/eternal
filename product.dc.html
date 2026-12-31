@@ -317,6 +317,12 @@ class Component extends DCLogic {
   state = { products: [], slug: '', size: '', metal: '', length: '', clasp: '', wrist: '', openPerk: -1, qty: 1, cart: false, cartOpen: false, thumbIdx: 0 };
 
   componentWillUnmount() { document.removeEventListener('error', this._imgErr, true); this.closeZoom(); }
+  /* Meta pixel: ViewContent, once per page view. Sent only if the visitor accepted cookies (consent.js). */
+  trackView(p) {
+    if (this._viewSent || !p || !p.slug) return;
+    this._viewSent = true;
+    (window.ecjTrack ? window.ecjTrack : function (n, p, i) { (window.__ecjQ = window.__ecjQ || []).push([n, p, i]); })('ViewContent', { content_ids: [p.slug], content_name: p.name || '', content_type: 'product', value: Number(p.price) || 0, currency: 'EUR' });
+  }
   componentDidMount() {
     this._imgErr = (e) => { const el = e.target; if (el && el.tagName === 'IMG') { const fb = el.getAttribute('data-fallback'); if (fb && fb.indexOf('{{') < 0 && el.getAttribute('src') !== fb) el.setAttribute('src', fb); } };
     document.addEventListener('error', this._imgErr, true);
@@ -334,9 +340,11 @@ class Component extends DCLogic {
     if (pre && pre.slug === slug) {
       const tag = (pre.tags || []).find(t => SIZE_TAG_RE.test(t));
       this.setState({ products: [pre], size: tag ? tag.match(SIZE_TAG_RE)[2] + ' mm' : '' });
+      this.trackView(pre);
     }
     fetch('data/products.json').then(r => r.json()).then(products => {
       const p = products.find(x => x.slug === slug);
+      if (p) this.trackView(p);
       if (pre && pre.slug === slug) { this.setState({ products }); return; }
       const sizeTag = p ? (p.tags || []).find(t => SIZE_TAG_RE.test(t)) : null;
       const size = sizeTag ? sizeTag.match(SIZE_TAG_RE)[2] + ' mm' : '';

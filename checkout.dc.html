@@ -243,6 +243,8 @@ class Component extends DCLogic {
     const autoFree = noShip || priceNum >= 200;
     if (id) this.setState({ productId: id, productName: name || '', productPrice: price || '', noShip, orderBody, shipZone: autoFree ? 'gratuita' : this.state.shipZone });
     if (window.ecjSetCartCount) window.ecjSetCartCount(0);
+    /* Meta pixel: InitiateCheckout. Sent only if the visitor accepted cookies (consent.js). */
+    if (id) (window.ecjTrack ? window.ecjTrack : function (n, p, i) { (window.__ecjQ = window.__ecjQ || []).push([n, p, i]); })('InitiateCheckout', { content_ids: [id], content_name: name || '', content_type: 'product', num_items: (orderBody && orderBody.qty) || 1, value: priceNum, currency: 'EUR' });
   }
 
   computeShippingFee() {
@@ -333,7 +335,7 @@ class Component extends DCLogic {
       shippingLabel: shippingFee === 0 ? 'free' : ('\u20ac ' + shippingFee),
       isZoneGratuita: s.shipZone === 'gratuita' || shippingFee === 0,
       freeByThreshold: (parseFloat(s.productPrice) || 0) >= 200,
-      notFreeByThreshold: (parseFloat(s.productPrice) || 0) < 200,
+      notFreeByThreshold: (parseFloat(s.productPrice) || 0) < 50,
       isZoneStandard: s.shipZone !== 'gratuita',
       isZoneRomaCentro: s.shipZone === 'roma_centro',
       isZoneRomaResto: s.shipZone === 'roma_resto',
