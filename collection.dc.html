@@ -36,6 +36,10 @@ a{color:inherit;text-decoration:none;}
 .cl-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
 .cl-tab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:9px 18px;border:1px solid rgba(185,190,200,.28);border-radius:20px;color:#a3abba;}
 .cl-tab[aria-current="true"]{background:#cfd3da;color:#0e1524;border-color:#cfd3da;}
+.cl-color{display:inline-flex;align-items:center;gap:8px;background:transparent;font-family:inherit;cursor:pointer;transition:border-color .2s ease,color .2s ease;}
+.cl-color:hover{border-color:#cfd3da;color:#eef0f4;}
+.cl-color[aria-pressed="true"]{background:#cfd3da;color:#0e1524;border-color:#cfd3da;}
+.cl-dot{width:11px;height:11px;border-radius:50%;border:1px solid rgba(255,255,255,.35);flex:0 0 auto;}
 .cl-body{max-width:1240px;margin:0 auto;padding:8px 28px 90px;}
 .cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;}
 .cl-card{display:block;border:1px solid rgba(185,190,200,.16);border-radius:4px;overflow:hidden;background:#131c30;transition:border-color .25s,transform .25s;}
@@ -67,12 +71,13 @@ img{max-width:100%;}
   <div class="cl-hero">
     <p class="cl-eyebrow">The Collection</p>
     <h1 class="cl-h1">{{ typeName }}</h1>
-    <div class="cl-tabs">
-      <a class="cl-tab" href="collection.html?type=bracelet" aria-current="{{ curBracelet }}">Bracelets</a>
-      <a class="cl-tab" href="collection.html?type=necklace" aria-current="{{ curNecklace }}">Necklaces</a>
-      <a class="cl-tab" href="collection.html?type=pendant" aria-current="{{ curPendant }}">Pendants</a>
-      <a class="cl-tab" href="collection.html?type=stone" aria-current="{{ curStone }}">Loose stones</a>
-    </div>
+    <sc-if value="{{ hasColors }}" hint-placeholder-val="{{ false }}">
+      <div class="cl-tabs" role="group" aria-label="Filter by stone colour">
+        <sc-for list="{{ colors }}" as="c" hint-placeholder-count="0">
+          <button type="button" class="cl-tab cl-color" aria-pressed="{{ c.cur }}" onClick="{{ c.onClick }}"><span class="cl-dot" style="background:{{ c.swatch }};"></span>{{ c.label }}</button>
+        </sc-for>
+      </div>
+    </sc-if>
   </div>
 
   <div class="cl-body">
@@ -106,6 +111,24 @@ img{max-width:100%;}
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 const TYPE_NAMES = { bracelet: 'Bracelets', necklace: 'Necklaces', pendant: 'Pendants', stone: 'Loose stones' };
+// Colour buttons: one per stone-colour tag used in products.json.
+const COLORS = [
+  { key: 'black', label: 'Black', tags: ['black stones'], swatch: '#111' },
+  { key: 'blue', label: 'Blue', tags: ['blue stones'], swatch: '#3b6fb6' },
+  { key: 'green', label: 'Green', tags: ['green stones'], swatch: '#3f8f5a' },
+  { key: 'white', label: 'White', tags: ['white stones', 'creme stones'], swatch: '#f2f0ea' },
+  { key: 'grey', label: 'Grey', tags: ['grey stones'], swatch: '#8c9096' },
+  { key: 'brown', label: 'Brown', tags: ['brown stones'], swatch: '#7a5232' },
+  { key: 'red', label: 'Red', tags: ['red stones'], swatch: '#a8322d' },
+  { key: 'orange', label: 'Orange', tags: ['orange stones'], swatch: '#d06f2b' },
+  { key: 'yellow', label: 'Yellow', tags: ['yellow stones'], swatch: '#d9b83a' },
+  { key: 'purple', label: 'Purple', tags: ['purple stones'], swatch: '#7a4f9a' },
+  { key: 'pink', label: 'Pink', tags: ['pink stones'], swatch: '#d98fa8' },
+  { key: 'metallic', label: 'Metallic', tags: ['metallic stones'], swatch: 'linear-gradient(135deg,#f4f5f7,#8d939c 55%,#e3e5e8)' },
+  { key: 'mixed', label: 'Mixed', tags: ['mixed colors', 'living rainbow colors'], swatch: 'conic-gradient(#3b6fb6,#3f8f5a,#d9b83a,#a8322d,#7a4f9a,#3b6fb6)' },
+];
+const hasColor = (p, c) => (p.tags || []).some(t => c.tags.includes(String(t).toLowerCase()));
+
 const GROUPS = {
   dark: { name: 'The Dark Stones', test: h => /^(matte |natural & matte )?hematite/.test(h) || (/black|onyx|obsidian|lava|jet\b|smoky/.test(h.replace(/striped onyx agate|blue onyx/g, ''))) },
   blue: { name: 'Shades of Blue', test: h => /lapis|sodalite|topaz|aquamarine|kyanite|blue/.test(h) && !/diamond/.test(h) },
@@ -113,7 +136,7 @@ const GROUPS = {
 };
 
 class Component extends DCLogic {
-  state = { products: [], type: 'bracelet', group: null, stone: '', stoneName: '' };
+  state = { products: [], type: 'bracelet', group: null, stone: '', stoneName: '', color: '' };
 
   componentDidMount() {
     const q = new URLSearchParams(window.location.search);
@@ -122,7 +145,8 @@ class Component extends DCLogic {
     // ?stone=a|b (from a Journal post): only jewellery made in that stone, all types, no loose stones.
     const stone = (q.get('stone') || '').toLowerCase().trim();
     const stoneName = q.get('name') || (stone.split('|')[0] || '').replace(/\b\w/g, c => c.toUpperCase());
-    this.setState({ type: TYPE_NAMES[type] ? type : 'bracelet', group, stone, stoneName });
+    const color = COLORS.some(c => c.key === q.get('color')) ? q.get('color') : '';
+    this.setState({ type: TYPE_NAMES[type] ? type : 'bracelet', group, stone, stoneName, color });
     fetch('data/products.json').then(r => r.json()).then(products => this.setState({ products })).catch(() => {});
     this.syncChrome();
   }
@@ -146,11 +170,20 @@ class Component extends DCLogic {
     const g = s.group && GROUPS[s.group];
     const terms = s.stone ? s.stone.split('|').map(t => t.trim()).filter(Boolean)
       .map(t => new RegExp('(^|[^a-z])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))) : null;
-    const matches = s.products.filter(p => terms
+    const matches = s.products.filter(p => p.published !== false).filter(p => terms
       ? !p.loose && terms.some(rx => rx.test([p.name, ...(p.cats || []), ...(p.tags || [])].join(' ').toLowerCase().replace(/\u2019/g, "'")))
       : g ? g.test(String(p.name || '').toLowerCase())
       : this.matchesType(p, s.type));
-    const products = matches.map(p => ({
+    const present = COLORS.filter(c => matches.some(p => hasColor(p, c)));
+    const active = present.find(c => c.key === s.color) || null;
+    const setColor = key => () => {
+      this.setState({ color: key });
+      try { const u = new URL(window.location.href); if (key) u.searchParams.set('color', key); else u.searchParams.delete('color'); history.replaceState(null, '', u); } catch (e) {}
+    };
+    const colors = present.length > 1 ? [{ label: 'All', swatch: 'conic-gradient(#3b6fb6,#3f8f5a,#d9b83a,#a8322d,#7a4f9a,#3b6fb6)', cur: !active, onClick: setColor('') }]
+      .concat(present.map(c => ({ label: c.label, swatch: c.swatch, cur: !!active && active.key === c.key, onClick: setColor(c.key) }))) : [];
+    const shown = active ? matches.filter(p => hasColor(p, active)) : matches;
+    const products = shown.map(p => ({
       href: '/bracelets/' + encodeURIComponent(p.slug),
       name: p.name,
       img: (p.images && p.images[0]) || 'img/logo-ecj-white.webp',
@@ -164,6 +197,7 @@ class Component extends DCLogic {
       typeNameLower: terms ? s.stoneName.toLowerCase() + ' pieces' : g ? 'pieces' : TYPE_NAMES[s.type].toLowerCase(),
       curBracelet: !terms && !g && s.type === 'bracelet', curNecklace: !terms && !g && s.type === 'necklace',
       curPendant: !terms && !g && s.type === 'pendant', curStone: !terms && !g && s.type === 'stone',
+      colors, hasColors: colors.length > 0,
       hasProducts: products.length > 0,
       hasNoProducts: products.length === 0,
       products,
