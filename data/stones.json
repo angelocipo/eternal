@@ -828,20 +828,49 @@
         "text": "Soft blues, white clouds, slow movement inside the stone."
       },
       {
+        "label": "What it is",
+        "text": "Larimar is a rare blue variety of pectolite, a sodium-calcium silicate mineral. Ordinary pectolite is white or grey; only in one place on Earth does it grow in these sea blues, a colour usually attributed to traces of copper in the crystal. It forms in cavities of volcanic rock, where mineral-rich water slowly fills the gaps and crystallises. That is why every piece carries its own pattern of blue, white and green."
+      },
+      {
         "label": "Provenance",
-        "text": "Domincan Republic."
+        "text": "All the larimar in the world comes from the Dominican Republic, from a small mountain area in the province of Barahona, in the south-west of the island. It is still mined largely by hand, in narrow shafts, by local miners. With no second source anywhere, fine larimar is rare and its supply is limited."
+      },
+      {
+        "label": "The name",
+        "text": "Larimar reached the jewellery world in the 1970s. Miguel Méndez, one of the men who brought it to light, named it after his daughter Larissa and mar, the Spanish word for sea."
+      },
+      {
+        "label": "How to read it",
+        "text": "The most sought-after larimar shows a deep, intense blue with strong white patterns, often in a web-like design known as turtle-back. Paler sky blues and soft greens are more common. Every bead in our bracelets is natural, so the pattern you receive is never repeated."
+      },
+      {
+        "label": "Care",
+        "text": "At about 5 on the Mohs scale, larimar is softer than quartz. Take it off for sport, swimming and cleaning, keep it away from perfume and harsh chemicals, and avoid leaving it in strong sunlight for long periods, which can fade its blue. Clean it with lukewarm water and a soft cloth, and store it apart from harder stones."
       },
       {
         "label": "Why wear Larimar?",
         "text": "Because calm is strength. Because clarity beats noise. Because confidence doesn’t need dark colors to feel solid."
+      },
+      {
+        "label": "Traditional meaning",
+        "text": "Larimar is sometimes called the Atlantis stone or the dolphin stone, and it is traditionally associated with calm, clear communication and the sea. These are traditional beliefs rather than proven properties, but they are part of the story we love to tell."
       }
     ],
     "stats": [
       {
         "value": "5/10",
         "label": "Mohs Hardness"
+      },
+      {
+        "value": "1",
+        "label": "country on Earth where it is found"
+      },
+      {
+        "value": "1970s",
+        "label": "when it reached the jewellery world"
       }
-    ]
+    ],
+    "hideNameNote": true
   },
   {
     "slug": "lava-stone-jewelry",
