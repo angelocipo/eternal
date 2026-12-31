@@ -60,7 +60,7 @@
           <div style="display:flex; flex-direction:column; gap:8px; max-width:760px;">
             <sc-for list="{{ intro }}" as="b" hint-placeholder-count="0">
               <div style="font-size:13px; line-height:1.6; color:#bcc2cd; text-wrap:pretty;">
-                <sc-if value="{{ b.label }}" hint-placeholder-val="{{ false }}"><strong style="color:#eef0f4; font-weight:600;">{{ b.label }}: </strong></sc-if>{{ b.text }}
+                <sc-if value="{{ b.label }}" hint-placeholder-val="{{ false }}"><strong style="display:block; color:#eef0f4; font-weight:600; margin-top:4px;">{{ b.label }}</strong></sc-if>{{ b.text }}
               </div>
             </sc-for>
           </div>
